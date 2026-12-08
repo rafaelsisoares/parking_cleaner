@@ -13,6 +13,7 @@ if __name__ == "__main__":
     options.add_argument("--disable-save-password-bubble")
     options.add_argument("start-maximized")
     options.add_experimental_option("excludeSwitches", ["enable-automation"])
+
     # Inicia a instancia do navegador controlada pelo codigo
     # O navegador usado pelo script (Chrome)
     browser = webdriver.Chrome(options=options)
