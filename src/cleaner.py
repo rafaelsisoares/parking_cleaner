@@ -5,7 +5,7 @@ from selenium.webdriver.support.ui import Select
 from selenium.common.exceptions import NoSuchElementException
 from dotenv import load_dotenv
 from time import sleep
-from utils.consts import ID_EMAIL, ID_PASSWORD, OP, MC, LP
+from utils.consts import ID_EMAIL, ID_PASSWORD, OP, MC, LP, CLEAR_COMMAND
 import os
 import subprocess
 
@@ -82,7 +82,7 @@ class Cleaner:
                 self.__select_all()
                 self.__finish_clear()
             else:
-                os.system("clear")
+                subprocess.run([CLEAR_COMMAND])
                 print("Ocorreu um erro desconhecido durante a limpeza")
                 print("Verifique a aplicação e/ou a rede e tente novamente")
                 self.__browser.quit()
@@ -106,7 +106,7 @@ class Cleaner:
         self.__select_all()
         self.__finish_clear()
         if self.__attempts < 3:
-            subprocess.run(["clear"])
+            subprocess.run([CLEAR_COMMAND])
             print(
                 f"##########################################################\n"
                 f"O pátio foi limpo, "
