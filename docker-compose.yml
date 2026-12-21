@@ -1,0 +1,14 @@
+services:
+  cleaner:
+    build: .
+    container_name: python_cleaner
+    depends_on:
+      - chrome
+    
+    volumes:
+      - ./output:/app/output
+
+  chrome:
+    image: selenium/standalone-chrome:4.55.0-20261212
+    container_name: selenium-chrome
+    shm_size: 2gb
